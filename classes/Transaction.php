@@ -410,20 +410,21 @@ class Transaction
     private function insertTransaction($data, $balanceAfter)
     {
         $sql = "
-            INSERT INTO transactions (id, type, description, amount, date, account_id, tiers_id, category_id, balance_after, transfer_ref, notes)
-            VALUES (uuid_generate_v4(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO transactions (id, type, description, amount, date, account_id, tiers_id, category_id, balance_after, transfer_ref, reference, notes)
+            VALUES (uuid_generate_v4(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             RETURNING id";
 
         // Convertir les chaînes vides en NULL pour les champs UUID optionnels
         $tiersId = isset($data['tiers_id']) && $data['tiers_id'] !== '' ? $data['tiers_id'] : null;
         $categoryId = isset($data['category_id']) && $data['category_id'] !== '' ? $data['category_id'] : null;
         $transferRef = isset($data['transfer_ref']) && $data['transfer_ref'] !== '' ? $data['transfer_ref'] : null;
+        $reference = isset($data['reference']) && $data['reference'] !== '' ? $data['reference'] : null;
 
         $params = [
             $data['type'], $data['description'], $data['amount'],
             $data['date'] ?? date('Y-m-d'),
             $data['account_id'], $tiersId, $categoryId,
-            $balanceAfter, $transferRef, $data['notes'] ?? null
+            $balanceAfter, $transferRef, $reference, $data['notes'] ?? null
         ];
 
         $result = $this->db->fetchOne($sql, $params);
@@ -498,7 +499,7 @@ class Transaction
             // Step 3: Update the transaction record itself.
             $updates = [];
             $params = [];
-            $fields = ['type', 'description', 'amount', 'date', 'account_id', 'tiers_id', 'category_id', 'notes'];
+            $fields = ['type', 'description', 'amount', 'date', 'account_id', 'tiers_id', 'category_id', 'notes', 'reference'];
             foreach ($fields as $field) {
                 if (array_key_exists($field, $data)) {
                     $updates[] = "$field = ?";

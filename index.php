@@ -3181,6 +3181,10 @@
                             <option value="">Aucun tiers</option>
                         </select>
                     </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700">Reference</label>
+                        <input type="text" id="transaction-reference" class="mt-1 block w-full border rounded-lg px-3 py-2">
+                    </div>
                 </div>
                 <div class="flex justify-end gap-2 mt-6">
                     <button type="button" onclick="closeTransactionModal()" class="px-4 py-2 text-gray-600 border rounded-lg hover:bg-gray-50">

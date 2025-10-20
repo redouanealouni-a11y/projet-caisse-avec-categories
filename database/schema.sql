@@ -122,6 +122,7 @@ CREATE TABLE transactions (
     category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
     balance_after DECIMAL(15,2),
     transfer_ref UUID, -- Pour lier les virements
+    reference VARCHAR(255),
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

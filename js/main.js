@@ -680,6 +680,7 @@ async function editTransaction(id) {
         document.getElementById('transaction-date').value = transaction.date;
         document.getElementById('transaction-category').value = transaction.category_id || '';
         document.getElementById('transaction-tiers').value = transaction.tiers_id || '';
+        document.getElementById('transaction-reference').value = transaction.reference || '';
 
         // Change modal title and button text for editing
         document.querySelector('#transactionModal h3').textContent = 'Modifier la Transaction';
@@ -714,7 +715,8 @@ async function saveTransaction(continueAdding = false) {
             date: document.getElementById('transaction-date').value,
             account_id: document.getElementById('transaction-account').value,
             category_id: document.getElementById('transaction-category').value || null,
-            tiers_id: document.getElementById('transaction-tiers').value || null
+            tiers_id: document.getElementById('transaction-tiers').value || null,
+            reference: document.getElementById('transaction-reference').value || null
         };
 
         if (!formData.type || !formData.description || !formData.amount || !formData.account_id) {
@@ -818,7 +820,7 @@ async function saveTransfer() {
             return;
         }
         
-        await apiCall('/transactions.php?action=transfer', {
+        await apiCall('/transactions.php/transfer', {
             method: 'POST',
             body: formData
         });
