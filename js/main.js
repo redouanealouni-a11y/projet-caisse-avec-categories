@@ -818,7 +818,7 @@ async function saveTransfer() {
             return;
         }
         
-        await apiCall('/transactions.php/transfer', {
+        await apiCall('/transactions.php?action=transfer', {
             method: 'POST',
             body: formData
         });
